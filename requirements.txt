@@ -4,3 +4,4 @@ pandas
 matplotlib
 statsmodels
 jupyter
+fbm
