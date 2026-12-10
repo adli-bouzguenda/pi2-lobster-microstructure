@@ -1,15 +1,8 @@
-# ============================================================
-# IMPORT LIBRARIES
-# ============================================================
 
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-# ============================================================
-# 1. LOAD AND PREPROCESS BLOOMBERG DATA
-# ============================================================
 
 # Load the Excel file containing historical gold prices.
 # header=6 indicates that the column names are on Excel row 7.
@@ -33,11 +26,6 @@ print("\nValeurs manquantes :")
 print(df.isna().sum())
 '''
 
-
-# ============================================================
-# 2. COMPUTE SIMPLE AND LOGARITHMIC RETURNS
-# ============================================================
-
 # Simple return:
 # R_t = (P_t / P_{t-1}) - 1
 # pct_change() computes the percentage change between consecutive prices.
@@ -56,11 +44,6 @@ print(df.head(10))
 print("\nMISSING VALUES")
 print(df.isna().sum())
 '''
-
-
-# ============================================================
-# 3. COMPUTE HISTORICAL VOLATILITY
-# ============================================================
 
 # Rolling window of 21 observations (approximately one trading month).
 window = 21
@@ -87,18 +70,10 @@ print(df.isna().sum())
 '''
 
 
-# ============================================================
-# 4. VISUALIZE FINANCIAL TIME SERIES
-# ============================================================
-
 # Create a figure containing three vertically stacked plots.
 # figsize=(12, 10) defines the figure dimensions in inches.
 fig, axes = plt.subplots(3, 1, figsize=(12, 10))
 
-
-# ------------------------------------------------------------
-# 4.1 SIMPLE RETURNS
-# ------------------------------------------------------------
 
 # Plot simple returns against observation dates.
 axes[0].plot(df["Date"], df["return"])
@@ -108,9 +83,6 @@ axes[0].set_ylabel("Return")
 axes[0].grid(True, alpha=0.3)
 
 
-# ------------------------------------------------------------
-# 4.2 LOGARITHMIC RETURNS
-# ------------------------------------------------------------
 
 # Plot logarithmic returns against observation dates.
 axes[1].plot(df["Date"], df["Log_Return"])
@@ -120,9 +92,6 @@ axes[1].set_ylabel("Log Return")
 axes[1].grid(True, alpha=0.3)
 
 
-# ------------------------------------------------------------
-# 4.3 ANNUALIZED ROLLING VOLATILITY
-# ------------------------------------------------------------
 
 # Plot the annualized historical volatility estimated
 # using a rolling window of 21 observations.
@@ -132,10 +101,6 @@ axes[2].set_title("Gold - 21-Day Rolling Volatility")
 axes[2].set_ylabel("Annualized Volatility")
 axes[2].grid(True, alpha=0.3)
 
-
-# ============================================================
-# 5. DISPLAY FIGURES
-# ============================================================
 
 # Automatically adjust spacing between the three plots.
 plt.tight_layout()
